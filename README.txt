@@ -4,7 +4,7 @@ FileFixer - Premiere Pro panel
 INSTALL / UPDATE (close Premiere first), in PowerShell:
   $upia = "C:\Program Files\Common Files\Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe"
   & $upia /remove "FileFixer"
-  & $upia /install "C:\Users\Jacob\Videos\Plugins\FileFixer\FileFixer.ccx"
+  & $upia /install "<path to>\FileFixer-v0.7.3.ccx"
 Then in Premiere: Window > UXP Plugins > FileFixer.
 (The /remove line errors harmlessly the first time, when it isn't installed yet.)
 
