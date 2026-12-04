@@ -1,0 +1,160 @@
+/* Layout follows REDFlipper: host colours, native buttons/checkboxes, the body scrolls,
+   and the report and log scroll inside it. */
+html, body { height: 100%; }
+body { color: var(--uxp-host-text-color, #ddd); font-size: 12px; padding: 8px 12px; margin: 0;
+       display: flex; flex-direction: column; box-sizing: border-box; overflow-y: auto; }
+body > * { flex-shrink: 0; }
+.hidden { display: none; }
+.dim { color: #999; font-weight: normal; }
+
+#header { display: flex; align-items: center; margin: 0 0 6px; }
+#logo { width: 28px; height: 28px; margin-right: 8px; flex-shrink: 0; }
+h1 { font-size: 14px; margin: 0; }
+#version { font-size: 10px; font-weight: normal; color: #777; margin-left: 6px; }
+#author { font-size: 10px; color: #777; margin-top: 1px; }
+
+/* tabs: plain text with an underline on the active one (no button outlines) */
+#tabs { display: flex; border-bottom: 1px solid #444; margin: 0 0 6px; }
+.tab { padding: 4px 10px 5px; margin-right: 2px; color: #999; cursor: pointer; border-bottom: 2px solid transparent; }
+.tab:hover { color: #ddd; }
+.tab.active { color: var(--uxp-host-text-color, #eee); border-bottom-color: #2d8ceb; }
+
+/* each page fills the remaining height so the report can stretch */
+.page { display: flex; flex-direction: column; flex: 1 0 auto; }
+.page.hidden { display: none; }
+.page > * { flex-shrink: 0; }
+
+.sectionTitle { font-weight: bold; color: #ccc; margin: 8px 0 3px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; margin: 2px 0; }
+.row > * { margin: 2px 6px 2px 0; }
+button { padding: 4px 10px; }
+input[type=text] { flex: 1 1 140px; min-width: 120px; }
+
+/* search roots: one framed list, one band per root */
+#roots { border: 1px solid #4a4a4a; border-radius: 3px; background: rgba(0, 0, 0, 0.15); margin: 2px 0 0; }
+.rootItem { padding: 3px 6px; border-top: 1px solid #3a3a3a; }
+.rootItem:first-child { border-top: none; }
+.root { display: flex; align-items: center; min-height: 20px; }
+.root .path { flex: 1 1 auto; overflow-wrap: anywhere; word-break: break-all; }
+.root.missing .path { color: #ff9933; }
+.icon { color: #999; cursor: pointer; width: 18px; text-align: center; flex-shrink: 0; }
+.icon:hover { color: #ddd; }
+.icon.off { color: #555; cursor: default; }
+.noRoots { color: #999; }
+.root.intel .box { margin: 0 6px 0 0; }
+.root.intel #optIntelText { cursor: pointer; }
+.intelSub { margin: 2px 0 2px 7px; padding: 1px 0 1px 15px; border-left: 1px solid #555; font-size: 11px; }
+.intelSub .tool { margin-left: 0; display: inline-block; margin-top: 2px; }
+.rootsAdd { margin-top: 6px; }
+.intelDrive { overflow-wrap: anywhere; position: relative; }
+.intelWhy { cursor: default; }
+.hoverTip { display: none; position: absolute; left: 24px; top: 15px; z-index: 10; padding: 4px 7px;
+            background: #1b1b1b; border: 1px solid #555; border-radius: 3px; color: #ddd; font-size: 11px; }
+.hoverTip.show { display: block; }
+.hoverTip > div { margin: 1px 0; }
+.intelRoot { color: #8fdc8f; }
+
+/* option: Premiere's checkbox and its label side by side (the label toggles it too) */
+.opt { display: flex; align-items: center; cursor: pointer; margin: 2px 0; }
+.opt .box { margin: 0 8px 0 0; flex-shrink: 0; }
+.optText { flex: 1 1 auto; }
+.mapRow { display: flex; flex-wrap: wrap; align-items: center; margin: 2px 0 0 0; }
+.tool { color: #999; cursor: pointer; margin-left: 12px; text-decoration: underline; font-weight: normal; }
+.tool:hover { color: #ddd; }
+
+.actions { margin-top: 8px; }
+/* progress bar, same look as REDFlipper's */
+#progressWrap { height: 4px; background: #3a3a3a; border-radius: 2px; overflow: hidden; margin: 2px 0 4px; }
+#progressBar { height: 4px; width: 0%; background: #2d8ceb; }
+#progressBar.done { background: #8fdc8f; }
+#progressWrap.hidden { display: none; }
+#status { color: var(--uxp-host-text-color-secondary, #aaa); min-height: 16px; margin: 2px 0; }
+
+/* report stretches with the panel and scrolls on its own */
+#report { border: 1px solid #555; border-radius: 4px; padding: 2px 8px; flex: 1 1 0px; min-height: 160px;
+          overflow-y: scroll; }
+/* compact view: just the names, one tight line each, same colours */
+.cItem { font-weight: normal; padding: 0; line-height: 15px; font-size: 11px; overflow-wrap: anywhere; word-break: break-all; }
+.cItem.ok { color: #8fdc8f; }
+.cItem.fail { color: #ff9933; }
+.cItem .dim { font-size: 10px; }
+.compactGroup { color: #ccc; font-weight: bold; font-size: 11px; margin: 4px 0 1px; }
+#report .empty { color: #777; padding: 6px 0; }
+.item { padding: 4px 0; border-top: 1px solid #3a3a3a; overflow-wrap: anywhere; word-break: break-all; }
+.item:first-child { border-top: none; }
+.item .name { font-weight: bold; }
+.item .old, .item .new, .item .why { color: #999; font-size: 11px; }
+.item.ok .name { color: #8fdc8f; }
+.item.fail .name { color: #ff9933; }
+.cands > * { margin: 3px 4px 0 0; font-size: 11px; }
+.groupTitle { color: #ccc; font-weight: bold; margin: 6px 0 2px; }
+
+.logTitle { display: flex; align-items: center; }
+#log { border: 1px solid #555; border-radius: 4px; padding: 6px 8px; height: 110px; overflow-y: scroll;
+       font-family: Consolas, monospace; font-size: 11px; white-space: pre-wrap; margin-bottom: 4px; user-select: text; }
+
+.soon { border: 1px solid #555; border-radius: 4px; padding: 16px; color: #aaa; margin-top: 6px; }
+.soonTitle { font-weight: bold; color: #ddd; margin-bottom: 4px; }
+.sumOk { color: #8fdc8f; }
+.sumFail { color: #ff9933; }
+/* failed = Premiere refused the relink: red (REDFlipper's error colour) */
+.item.err .name, .cItem.err, .sumErr { color: #ff8080; }
+.subRow { display: flex; align-items: center; margin: 2px 0; }
+.subRow select { height: 22px; font-size: 11px; margin: 0 6px; padding: 0 4px; min-width: 50px; }
+
+/* Advanced Options: a framed box under the buttons, opened with "Advanced Options ▸" (REDFlipper style) */
+#advanced { border: 1px solid #555; border-radius: 4px; padding: 4px 8px; margin: 2px 0 4px; }
+#advanced.hidden { display: none; }
+#advancedToggle { font-size: 11px; }
+.optSub { margin: 0 0 4px 22px; font-size: 11px; }
+.link { text-decoration: underline; cursor: pointer; color: #b8d4ff; }
+.link:hover { color: #dbe9ff; }
+
+/* Generic Import Error page */
+.intro { color: #bbb; line-height: 16px; margin: 2px 0 4px; }
+#cacheRoots { border: 1px solid #4a4a4a; border-radius: 3px; background: rgba(0, 0, 0, 0.15); margin: 2px 0 0; }
+.cacheSource { color: #999; margin-left: 6px; flex-shrink: 0; font-size: 11px; }
+.root.missing .cacheSource { color: #ff9933; }
+#gStatus { color: var(--uxp-host-text-color-secondary, #aaa); min-height: 16px; margin: 2px 0; }
+#gProgressWrap { height: 4px; background: #3a3a3a; border-radius: 2px; overflow: hidden; margin: 2px 0 4px; }
+#gProgressBar { height: 4px; width: 0%; background: #2d8ceb; }
+#gProgressBar.done { background: #8fdc8f; }
+#gProgressWrap.hidden { display: none; }
+#gReport { border: 1px solid #555; border-radius: 4px; padding: 2px 8px; flex: 1 1 0px; min-height: 160px; overflow-y: scroll; }
+#gReport .empty { color: #777; padding: 6px 0; }
+#gLog { border: 1px solid #555; border-radius: 4px; padding: 6px 8px; height: 110px; overflow-y: scroll;
+        font-family: Consolas, monospace; font-size: 11px; white-space: pre-wrap; margin-bottom: 4px; user-select: text; }
+.item.pending .name { color: #ddd; }
+
+/* Duplicate Media page */
+#dAdvanced { border: 1px solid #555; border-radius: 4px; padding: 4px 8px; margin: 2px 0 4px; }
+#dAdvanced.hidden { display: none; }
+#dAdvancedToggle { font-size: 11px; }
+#dAdvanced .subRow select { min-width: 200px; }
+#dAdvanced .mapRow .tool { margin-left: 6px; }
+#dStatus { color: var(--uxp-host-text-color-secondary, #aaa); min-height: 16px; margin: 2px 0; }
+#dProgressWrap { height: 4px; background: #3a3a3a; border-radius: 2px; overflow: hidden; margin: 2px 0 4px; }
+#dProgressBar { height: 4px; width: 0%; background: #2d8ceb; }
+#dProgressBar.done { background: #8fdc8f; }
+#dProgressWrap.hidden { display: none; }
+#dReport { border: 1px solid #555; border-radius: 4px; padding: 2px 8px; flex: 1 1 0px; min-height: 200px; overflow-y: scroll; }
+#dReport .empty { color: #777; padding: 6px 0; }
+#dLog { border: 1px solid #555; border-radius: 4px; padding: 6px 8px; height: 110px; overflow-y: scroll;
+        font-family: Consolas, monospace; font-size: 11px; white-space: pre-wrap; margin-bottom: 4px; user-select: text; }
+.dSet { padding: 5px 0 6px; border-top: 1px solid #4a4a4a; }
+.dSet:first-child { border-top: none; }
+.dSetHead { font-weight: bold; color: #ccc; margin-bottom: 2px; }
+.dSetBin, .dCopy { cursor: pointer; overflow-wrap: anywhere; word-break: break-all; padding: 1px 0; }
+.dSetBin:hover, .dCopy:hover { background: rgba(255, 255, 255, 0.05); }
+.dSetBin.kept { color: #8fdc8f; }
+.dMark { display: inline-block; width: 16px; color: #999; }
+.kept > .dMark { color: #8fdc8f; }
+.dNote { font-size: 11px; margin: 1px 0 0 16px; }
+.dRows { margin: 3px 0 0 16px; }
+.dRow { padding: 3px 0; border-top: 1px solid #3a3a3a; }
+.dRow .name { font-weight: bold; overflow-wrap: anywhere; }
+.dDiffNote { color: #ff9933; font-weight: normal; font-size: 11px; }
+.dCopy { font-size: 11px; color: #bbb; }
+.dCopy.kept .dBin { color: #8fdc8f; }
+.dDiff { color: #ff9933; margin-left: 16px; }
+.dToggle { display: inline-block; margin: 3px 0 0 0; font-size: 11px; }

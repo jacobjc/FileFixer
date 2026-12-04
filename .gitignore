@@ -1,0 +1,24 @@
+# Packaged plugin builds
+*.ccx
+
+# Media and Premiere cache records
+*.R3D
+*.r3d
+*.mov
+*.mp4
+*.wav
+*.ims
+
+# UXP Developer Tool / editor files
+.uxprc
+.vscode/
+.idea/
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code project notes (kept out of the repo)
+CLAUDE.md

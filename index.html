@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="header">
+    <img id="logo" src="icons/plugin@2x.png" width="28" height="28">
+    <div>
+      <h1>FileFixer<span id="version"></span></h1>
+      <div id="author">by Jacob J. Christiansen</div>
+    </div>
+  </div>
+
+  <div id="tabs">
+    <div class="tab active" data-page="offline">Offline Media</div>
+    <div class="tab" data-page="generic">Generic Import Error</div>
+    <div class="tab" data-page="duplicates">Duplicate Media</div>
+  </div>
+
+  <!-- Offline Media -->
+  <div class="page" id="page-offline">
+    <div class="sectionTitle">Search roots <span class="dim">· searched top to bottom; orange = not plugged in</span></div>
+    <div id="roots"></div>
+    <div class="row rootsAdd">
+      <button id="addRootPick">Add folder…</button>
+      <input id="rootInput" type="text" placeholder="or type a path, e.g. E:\">
+      <button id="addRootTyped">Add</button>
+    </div>
+
+    <div class="row actions">
+      <button id="relinkAll">Scan &amp; Link Media</button>
+      <button id="scan">Scan Only</button>
+      <button id="stop" disabled>Stop</button>
+      <button id="advancedToggle">Advanced Options ▸</button>
+    </div>
+    <div id="advanced" class="hidden">
+      <div class="opt" id="optNameOnlyRow"><input type="checkbox" class="box" id="optNameOnly">
+        <div class="optText">Relink name-only matches when exactly one file has that name</div></div>
+      <div class="opt" id="optOverrideRow"><input type="checkbox" class="box" id="optOverride">
+        <div class="optText">Skip Premiere's compatibility check when relinking</div></div>
+      <div class="opt" id="optRememberRow"><input type="checkbox" class="box" id="optRemember">
+        <div class="optText">Remember learned path mappings for this project</div></div>
+      <div class="mapRow"><span id="mappingCount" class="dim"></span><span id="forgetMappings" class="tool">Forget this project's mappings</span></div>
+      <div class="opt" id="optAutoGenericRow"><input type="checkbox" class="box" id="optAutoGeneric">
+        <div class="optText">Automatically fix Generic Import Errors</div></div>
+      <div class="optSub dim" id="autoGenericNote"></div>
+    </div>
+    <div id="status">Ready.</div>
+    <div id="progressWrap" class="hidden"><div id="progressBar"></div></div>
+
+    <div class="sectionTitle">Report <span id="summary" class="dim"></span><span id="viewToggle" class="tool"></span></div>
+    <div id="report"><div class="empty">Nothing yet. Press "Scan &amp; Link Media".</div></div>
+
+    <div class="sectionTitle logTitle">Log <span id="logCopy" class="tool">Copy</span><span id="logClear" class="tool">Clear</span></div>
+    <div id="log"></div>
+  </div>
+
+  <!-- Duplicate Media: paused by Jacob on 2026-11-24 (v0.7.1). The page shows "Coming soon" as
+       before v0.7.0. The v0.7.0 work is kept below, hidden, so main.js still finds its elements;
+       to bring it back, delete the .soon block and the "hidden" class on #dupWork. -->
+  <div class="page hidden" id="page-duplicates">
+    <div class="soon">
+      <div class="soonTitle">Duplicate Media</div>
+      <div>Coming soon. This page will find clips in the project that point to the same media file, so you can merge them.</div>
+    </div>
+    <div id="dupWork" class="hidden">
+    <div class="intro">Finds media imported more than once anywhere in the project (for example after importing an XML) so you can pick which copy to keep. Only the project changes: media files on disk are never touched, and clips are never deleted from timelines. Duplicates that no sequence uses are removed; ones that sequences use are kept until their timeline clips are relinked to the copy you keep.</div>
+
+    <div class="row actions">
+      <button id="dScan">Scan Project</button>
+      <button id="dMerge">Merge Duplicates</button>
+      <button id="dStop" disabled>Stop</button>
+      <button id="dAdvancedToggle">Advanced Options ▸</button>
+    </div>
+    <div id="dAdvanced" class="hidden">
+      <div class="subRow">Keep by default the copy<select id="dRule"></select></div>
+      <div class="opt"><input type="checkbox" class="box" id="dOptMergeBins">
+        <div class="optText">Combine bins with the same name at the same level (and their sub-bins)</div></div>
+      <div class="opt"><input type="checkbox" class="box" id="dOptRemoveEmpty">
+        <div class="optText">Remove bins that the merge leaves empty</div></div>
+      <div class="opt"><input type="checkbox" class="box" id="dOptNotes">
+        <div class="optText">Leave a note bin where duplicates were taken out ("→ … merged into …")</div></div>
+      <div class="mapRow"><span class="dim">For Claude:</span><span id="dProbe" class="tool">List Premiere's plugin API in the log</span></div>
+    </div>
+    <div id="dStatus">Ready.</div>
+    <div id="dProgressWrap" class="hidden"><div id="dProgressBar"></div></div>
+
+    <div class="sectionTitle">Report <span id="dSummary" class="dim"></span><span id="dViewToggle" class="tool"></span></div>
+    <div id="dReport"><div class="empty">Nothing yet. Press "Scan Project".</div></div>
+
+    <div class="sectionTitle logTitle">Log <span id="dLogCopy" class="tool">Copy</span><span id="dLogClear" class="tool">Clear</span></div>
+    <div id="dLog"></div>
+    </div>
+  </div>
+
+  <!-- Generic Import Error -->
+  <div class="page hidden" id="page-generic">
+    <div class="intro">Premiere's cache can get corrupted causing a File Import Failure message "The importer reported a generic error". Using the functions below will attempt to correct &amp; import offline files. Import settings are based on the <span class="link" data-goto="offline">Offline Media</span> tab. There, you can set this to be done automatically in <span class="link" data-goto="advanced">Advanced Options</span>.</div>
+
+    <div class="sectionTitle">Media Cache locations <span class="dim">· where Premiere keeps its import records; orange = not found</span></div>
+    <div id="cacheRoots"></div>
+    <div class="row rootsAdd">
+      <button id="addCachePick">Add folder…</button>
+      <input id="cacheInput" type="text" placeholder="or type a path, e.g. D:\Cache\Media Cache Files">
+      <button id="addCacheTyped">Add</button>
+    </div>
+
+    <div class="row actions">
+      <button id="gFix">Scan &amp; Fix Errors</button>
+      <button id="gScan">Scan Only</button>
+      <button id="gStop" disabled>Stop</button>
+    </div>
+    <div id="gStatus">Ready.</div>
+    <div id="gProgressWrap" class="hidden"><div id="gProgressBar"></div></div>
+
+    <div class="sectionTitle">Report <span id="gSummary" class="dim"></span><span id="gViewToggle" class="tool"></span></div>
+    <div id="gReport"><div class="empty">Nothing yet. Press "Scan &amp; Fix Errors".</div></div>
+
+    <div class="sectionTitle logTitle">Log <span id="gLogCopy" class="tool">Copy</span><span id="gLogClear" class="tool">Clear</span></div>
+    <div id="gLog"></div>
+  </div>
+
+  <script src="relink-engine.js"></script>
+  <script src="cache-engine.js"></script>
+  <script src="dup-engine.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
